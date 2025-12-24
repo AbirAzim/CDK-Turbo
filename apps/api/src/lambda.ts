@@ -49,7 +49,7 @@ export const handler: Handler<
       if (origin && isOriginAllowed(origin)) {
         headers["access-control-allow-origin"] = origin;
         headers["access-control-allow-credentials"] = "true";
-        headers["access-control-allow-methods"] = "GET, POST, OPTIONS";
+        headers["access-control-allow-methods"] = "GET, POST, OPTIONS, DELETE";
         headers["access-control-allow-headers"] =
           "Content-Type, Authorization, X-Requested-With, X-Amz-Date, X-Api-Key, X-Amz-Security-Token";
         headers["access-control-max-age"] = "86400";
@@ -71,7 +71,7 @@ export const handler: Handler<
 
     const path = event.requestContext?.path || event.path || "/graphql";
     const queryString = event.queryStringParameters
-      ? `?${new URLSearchParams(event.queryStringParameters).toString()}`
+      ? `?${new URLSearchParams(event.queryStringParameters as any).toString()}`
       : "";
     const url = `https://${event.requestContext?.domainName || "localhost"}${path}${queryString}`;
 
@@ -85,7 +85,7 @@ export const handler: Handler<
     const body = await response.text();
     const responseHeaders: Record<string, string> = {};
 
-    response.headers.forEach((value, key) => {
+    response.headers.forEach((value: string, key: string) => {
       responseHeaders[key] = value;
     });
 
