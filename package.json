@@ -1,0 +1,32 @@
+{
+  "name": "simple-task-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "build:lambda": "turbo run build:lambda",
+    "cdk:dev:synth": "pnpm --filter @simple-task-app/api build:lambda && npx dotenv-cli -e .env.dev -- sh -c 'cd infra/cdk && rm -rf cdk.out && npx cdk synth --context stage=dev SimpleTaskApiStack-dev'",
+    "cdk:dev:deploy": "pnpm --filter @simple-task-app/api build:lambda && npx dotenv-cli -e .env.dev -- sh -c 'cd infra/cdk && rm -rf cdk.out && npx cdk deploy --context stage=dev SimpleTaskApiStack-dev'",
+    "cdk:dev:diff": "pnpm --filter @simple-task-app/api build:lambda && npx dotenv-cli -e .env.dev -- sh -c 'cd infra/cdk && npx cdk diff --context stage=dev SimpleTaskApiStack-dev'",
+    "cdk:staging:synth": "pnpm --filter @simple-task-app/api build:lambda && npx dotenv-cli -e .env.staging -- sh -c 'cd infra/cdk && rm -rf cdk.out && npx cdk synth --context stage=staging SimpleTaskApiStack-staging'",
+    "cdk:staging:deploy": "pnpm --filter @simple-task-app/api build:lambda && npx dotenv-cli -e .env.staging -- sh -c 'cd infra/cdk && rm -rf cdk.out && npx cdk deploy --context stage=staging SimpleTaskApiStack-staging'",
+    "cdk:prod:synth": "pnpm --filter @simple-task-app/api build:lambda && npx dotenv-cli -e .env.prod -- sh -c 'cd infra/cdk && rm -rf cdk.out && npx cdk synth --context stage=prod SimpleTaskApiStack-prod'",
+    "cdk:prod:deploy": "pnpm --filter @simple-task-app/api build:lambda && npx dotenv-cli -e .env.prod -- sh -c 'cd infra/cdk && rm -rf cdk.out && npx cdk deploy --context stage=prod SimpleTaskApiStack-prod'",
+    "db:generate": "pnpm --filter @simple-task-app/database db:generate",
+    "db:migrate:create": "pnpm --filter @simple-task-app/database db:migrate:create",
+    "db:migrate:deploy": "pnpm --filter @simple-task-app/database db:migrate:deploy",
+    "type-check": "turbo run type-check",
+    "lint": "turbo run lint"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.2",
+    "dotenv-cli": "^7.4.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@10.25.0"
+}
+

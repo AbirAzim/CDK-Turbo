@@ -1,0 +1,65 @@
+{
+  "$schema": "https://turborepo.org/schema.json",
+  "globalDependencies": [
+    ".env.dev",
+    ".env.staging",
+    ".env.prod",
+    "tsconfig.json"
+  ],
+  "globalEnv": ["*"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".next/**", "build/**", "schema.graphql"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env.dev",
+        ".env.staging",
+        ".env.prod",
+        "tsconfig.json"
+      ]
+    },
+    "build:lambda": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env.dev",
+        ".env.staging",
+        ".env.prod"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env.dev",
+        ".env.staging",
+        ".env.prod"
+      ]
+    },
+    "lint": {
+      "dependsOn": ["^build"]
+    },
+    "type-check": {
+      "dependsOn": ["^build"]
+    },
+    "db:generate": {
+      "cache": false,
+      "inputs": [".env.dev", ".env.staging", ".env.prod", "prisma/schema.prisma"]
+    },
+    "db:migrate": {
+      "cache": false,
+      "inputs": [
+        ".env.dev",
+        ".env.staging",
+        ".env.prod",
+        "prisma/schema.prisma",
+        "prisma/migrations/**"
+      ]
+    }
+  }
+}
+
