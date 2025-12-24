@@ -1,5 +1,6 @@
 // Local development server (not used in Lambda)
 import { createYoga } from "graphql-yoga";
+import { createServer } from "http";
 import "reflect-metadata";
 import { createSchema } from "./schema";
 import { getContextFromToken } from "./utils/auth";
@@ -21,12 +22,11 @@ async function main() {
   });
 
   const port = process.env.PORT || 4000;
-  const server = Bun.serve({
-    port,
-    fetch: yoga.fetch,
-  });
+  const server = createServer(yoga);
 
-  console.log(`🚀 Server is running on http://localhost:${port}/graphql`);
+  server.listen(port, () => {
+    console.log(`🚀 Server is running on http://localhost:${port}/graphql`);
+  });
 }
 
 main().catch(console.error);
