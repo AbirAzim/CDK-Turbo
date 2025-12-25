@@ -11,7 +11,8 @@
 		"type-check": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@simple-task-app/database": "workspace:*"
+		"@simple-task-app/database": "workspace:*",
+		"class-validator": "^0.14.3"
 	},
 	"devDependencies": {
 		"@types/aws-lambda": "^8.10.133",
